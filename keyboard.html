@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Key Logger</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 50px;
+    }
+
+    h1 {
+        color: #333;
+    }
+
+    input {
+        padding: 12px 15px;
+        font-size: 16px;
+        width: 300px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        margin-bottom: 20px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    input:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 5px rgba(0,123,255,0.5);
+    }
+
+    #output {
+        font-size: 18px;
+        font-weight: bold;
+        color: #555;
+        background-color: #fff;
+        padding: 15px;
+        width: 320px;
+        text-align: center;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .enter {
+        color: green;
+    }
+</style>
+</head>
+<body>
+
+<h1>Key Logger</h1>
+<input type="text" id="input" placeholder="Type something..." autofocus>
+<p id="output">Keys pressed will appear here</p>
+
+<script>
+const input = document.getElementById("input");
+const output = document.getElementById("output");
+
+input.addEventListener("keydown", (e) => {
+    if(e.key === "Enter") {
+        output.innerHTML = '<span class="enter">You pressed Enter!</span>';
+    } else {
+        output.textContent = "Last key pressed: " + e.key;
+    }
+});
+</script>
+
+</body>
+</html>

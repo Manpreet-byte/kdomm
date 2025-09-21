@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Projects</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  <style>
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-purple-100 via-pink-100 to-blue-100">
+
+  <!-- Navbar -->
+  <nav class="bg-white/70 backdrop-blur-md shadow-md fixed w-full top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo -->
+        <h1 class="text-2xl font-bold text-purple-700">My Projects</h1>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex space-x-6">
+          <a href="grade.html" class="nav-link">Grade Calculator</a>
+          <a href="salary.html" class="nav-link">Employee Manager</a>
+          <a href="fetch.html" class="nav-link">Fetch Users</a>
+          <a href="change.html" class="nav-link">Change Text & Style</a>
+          <a href="list.html" class="nav-link">My List</a>
+          <a href="keyboard.html" class="nav-link">Key Logger</a>
+          <a href="image.html" class="nav-link">Image Gallery</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden">
+          <button id="menu-btn" class="text-gray-700 focus:outline-none">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white/90 backdrop-blur-lg px-4 py-4 space-y-3 shadow-lg">
+      <a href="grade.html" class="block nav-link">Grade Calculator</a>
+      <a href="salary.html" class="block nav-link">Employee Manager</a>
+      <a href="fetch.html" class="block nav-link">Fetch Users</a>
+      <a href="change.html" class="block nav-link">Change Text & Style</a>
+      <a href="list.html" class="block nav-link">My List</a>
+      <a href="keyboard.html" class="block nav-link">Key Logger</a>
+      <a href="image.html" class="block nav-link">Image Gallery</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="flex flex-col items-center justify-center text-center pt-32 px-6">
+    <h2 class="text-4xl md:text-6xl font-extrabold text-purple-700 drop-shadow-lg">
+      Welcome to My Interactive Projects 🚀
+    </h2>
+    <p class="mt-4 text-lg text-gray-600 max-w-2xl">
+      Explore tools like calculators, managers, galleries, and more—all in one place.
+    </p>
+    <a href="#grade" class="mt-6 px-6 py-3 bg-purple-600 text-white rounded-xl shadow-lg hover:bg-purple-700 transition">
+      Get Started
+    </a>
+  </section>
+
+  <!-- Sections -->
+  <div class="max-w-6xl mx-auto py-20 grid gap-12 md:grid-cols-2 px-4">
+    <div id="grade" class="card">Grade Calculator</div>
+    <div id="employee" class="card">Employee Manager</div>
+    <div id="users" class="card">Fetch Users</div>
+    <div id="text" class="card">Change Text & Style</div>
+    <div id="list" class="card">My List</div>
+    <div id="keylogger" class="card">Key Logger</div>
+    <div id="gallery" class="card">Image Gallery</div>
+  </div>
+
+  <!-- Card Styling -->
+  <style>
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #6b21a8;
+      text-align: center;
+    }
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    .nav-link {
+      color: #374151;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav-link:hover {
+      color: #9333ea;
+    }
+  </style>
+
+  <!-- JS for Mobile Menu -->
+  <script>
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+  </script>
+</body>
+</html>

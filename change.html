@@ -1,0 +1,68 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="texttx">Hello World</p>
+    <button onclick="changee()">Change text</button>
+</body>
+<script>
+function changee(){
+    document.getElementById("texttx").textContent="Hello, JavaScript DOM!"
+    document.getElementById("texttx").style.color="blue"
+    document.getElementById("texttx").style.fontSize="20px"
+    
+}
+</script>
+
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Text & Style</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-yellow-100 via-pink-100 to-purple-100 min-h-screen flex items-center justify-center">
+
+  <div class="bg-white/90 backdrop-blur-md shadow-2xl rounded-3xl p-10 max-w-md w-full text-center">
+    <h1 class="text-3xl font-extrabold text-yellow-700 mb-6">Change Text & Style</h1>
+
+    <p id="texttx" class="text-gray-700 text-lg mb-6 transition-all duration-500">
+      Hello, World!
+    </p>
+
+    <button id="changeBtn" class="px-6 py-3 bg-yellow-500 text-white rounded-xl shadow-lg hover:bg-yellow-600 transition transform hover:scale-105">
+      Change Text
+    </button>
+    
+  </div>
+
+  <script>
+    const btn = document.getElementById("changeBtn");
+    const text = document.getElementById("texttx");
+
+    btn.addEventListener("click", () => {
+      // Update text
+      text.textContent = "Hello, JavaScript DOM!";
+
+      // Change styles dynamically
+      text.style.color = "#1D4ED8"; // Tailwind blue-700 color
+      text.style.fontSize = "20px";
+      text.style.fontWeight = "600";
+
+      // Add a smooth animation effect
+      text.classList.add("animate-pulse");
+
+      // Remove animation after 1.5s so it doesn't repeat infinitely
+      setTimeout(() => {
+        text.classList.remove("animate-pulse");
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
